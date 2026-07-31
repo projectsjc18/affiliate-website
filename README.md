@@ -34,3 +34,28 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Protección del área Admin (ADMIN_TOKEN)
+
+Esta aplicación incluye un control de acceso sencillo para las rutas /admin mediante la variable de entorno ADMIN_TOKEN. Instrucciones:
+
+- Desarrollo local: crea un archivo .env.local en la raíz y añade:
+
+  ADMIN_TOKEN="tu-token-secreto-aqui"
+
+  Reinicia el servidor de desarrollo (npm run dev) después de cambiar variables de entorno.
+
+- Producción (Vercel, Netlify, Docker, etc.): configura la variable de entorno ADMIN_TOKEN desde el panel de la plataforma; no la guardes en el repositorio.
+
+Cómo usarlo:
+
+- Accede a /admin/login e introduce el token para iniciar sesión. El login crea una cookie HttpOnly llamada admin_token.
+- Alternativamente, autentica solicitudes usando la cabecera Authorization: Bearer <ADMIN_TOKEN>.
+
+Recomendaciones de seguridad:
+
+- Usa un token fuerte y único (por ejemplo, 32+ bytes aleatorios).
+- Rota el token periódicamente.
+- Para producción a largo plazo, implementa un sistema de usuarios/roles (OAuth, proveedor de auth) en vez del token estático.
+
+Si quieres, puedo añadir instrucciones automatizadas para generar un token seguro y cómo configurarlo en Vercel. 
