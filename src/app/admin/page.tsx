@@ -25,6 +25,15 @@ export default function AdminPage({ searchParams }: { searchParams?: { success?:
         >
           Add new product
         </Link>
+
+        <form action="/api/admin/logout" method="post" className="inline-block">
+          <button
+            type="submit"
+            className="ml-3 inline-block rounded border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+          >
+            Logout
+          </button>
+        </form>
       </div>
     </div>
   );
